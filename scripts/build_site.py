@@ -375,6 +375,12 @@ def home() -> None:
           <div class="eyebrow">Huntsville, Alabama</div>
           <h1>Driveway cleaning in <span>Huntsville</span></h1>
           <p class="lead">Small driveways start at $175.</p>
+          <ul class="hero-services">
+            <li>Driveways</li>
+            <li>Sidewalks &amp; patios</li>
+            <li>House soft washing</li>
+            <li>Christmas lights</li>
+          </ul>
           <div class="cta">
             <a class="btn primary quote-conversion" href="{WASH_QUOTE}" target="_blank" rel="noopener">Get a free quote</a>
             <a class="btn light" href="sms:{PHONE_TEL}">Text Ben</a>
