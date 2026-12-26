@@ -138,6 +138,23 @@ h1 span { color: var(--purple); }
   font-weight: 850;
 }
 .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero-services {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: 8px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+.hero-services li {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--purple-dark);
+  font-size: 14px;
+  font-weight: 800;
+}
 .hero-phone { margin: 18px 0 0; color: var(--muted); font-weight: 750; }
 .hero-phone a { color: var(--purple-dark); text-decoration: underline; text-underline-offset: 3px; }
 .trust { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 22px; color: #4d5963; font-size: 14px; font-weight: 750; }
@@ -462,6 +479,8 @@ footer { padding: 36px 0 28px; border-top: 1px solid var(--line); color: #6b6b6b
 @media (max-width: 560px) {
   .brand img { width: 118px; }
   .brand.lights img { width: 112px; }
+  .hero-services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-services li { text-align: center; }
   .nav-actions .btn { padding: 9px 12px; font-size: 12px; }
   .mobile-menu { grid-template-columns: 1fr; }
   .mobile-menu .mobile-menu-quote { grid-column: auto; }
