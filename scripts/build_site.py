@@ -140,11 +140,7 @@ def json_ld(graph: list[dict]) -> str:
 
 NAV = [
     ("/", "Home"),
-    ("/driveway-concrete-cleaning-huntsville/", "Driveways"),
-    ("/house-soft-washing-huntsville/", "Soft washing"),
-    ("/#areas", "Service areas"),
     ("/christmas-lights/", "Christmas lights"),
-    ("/blog/", "Guides"),
 ]
 
 
@@ -155,6 +151,7 @@ def header(current: str, quote_href: str, quote_label: str) -> str:
         current_attr = ' aria-current="page"' if href == current else ""
         links.append(f'<a href="{href}"{current_attr}>{label}</a>')
         mobile.append(f'<a href="{href}">{label}</a>')
+    mobile.append(f'<a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a>')
     mobile_quote = "Get a Christmas lights quote" if "lights" in quote_href else "Get a free quote"
     mobile.append(f'<a class="mobile-menu-quote quote-conversion" href="{quote_href}" target="_blank" rel="noopener">{mobile_quote}</a>')
     return f"""  <a class="skip" href="#main">Skip to content</a>
@@ -164,6 +161,7 @@ def header(current: str, quote_href: str, quote_label: str) -> str:
         <a class="brand" href="/" aria-label="{e(BUSINESS)} home">{img_tag("purples-logo.webp", BUSINESS, lazy=False)}</a>
         <div class="navlinks">{"".join(links)}</div>
         <div class="nav-actions">
+          <a class="nav-phone" href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a>
           <a class="btn primary quote-conversion" href="{quote_href}" target="_blank" rel="noopener">{quote_label}</a>
           <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation menu"><span></span><span></span><span></span></button>
         </div>
@@ -178,31 +176,26 @@ def footer() -> str:
     <div class="wrap foot">
       <div class="foot-top">
         <a href="/" aria-label="{e(BUSINESS)} home">{img_tag("purples-logo.webp", BUSINESS)}</a>
-        <div class="foot-cols">
-          <div>
-            <h2>Services</h2>
-            <a href="/driveway-concrete-cleaning-huntsville/">Driveway &amp; concrete cleaning</a>
-            <a href="/house-soft-washing-huntsville/">House soft washing</a>
-            <a href="/christmas-lights/">Christmas light installation</a>
-            <a href="/blog/">Pressure washing guide</a>
-          </div>
-          <div>
-            <h2>Service areas</h2>
-            <a href="/service-areas/hampton-cove/">Hampton Cove</a>
-            <a href="/service-areas/owens-cross-roads/">Owens Cross Roads</a>
-            <a href="/service-areas/madison-al/">Madison, AL</a>
-            <a href="/service-areas/jones-valley-blossomwood/">Jones Valley &amp; Blossomwood</a>
-            <span>Riverpark and greater Huntsville</span>
-          </div>
-          <div>
-            <h2>Contact</h2>
-            <span>Huntsville, Alabama</span>
-            <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a>
-            <a class="quote-conversion" href="{WASH_QUOTE}" target="_blank" rel="noopener">Request a wash quote</a>
-            <a href="{LIGHTS_QUOTE}" target="_blank" rel="noopener">Request a lights quote</a>
-          </div>
+        <div class="foot-contact">
+          <span>Huntsville, Alabama</span>
+          <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a>
+          <a class="quote-conversion" href="{WASH_QUOTE}" target="_blank" rel="noopener">Get a free quote</a>
         </div>
       </div>
+      <details class="foot-more" id="more">
+        <summary>More info</summary>
+        <div class="foot-more-links">
+          <a href="/info/">Service details</a>
+          <a href="/driveway-concrete-cleaning-huntsville/">Driveway cleaning</a>
+          <a href="/house-soft-washing-huntsville/">House soft washing</a>
+          <a href="/christmas-lights/">Christmas lights</a>
+          <a href="/service-areas/hampton-cove/">Hampton Cove</a>
+          <a href="/service-areas/owens-cross-roads/">Owens Cross Roads</a>
+          <a href="/service-areas/madison-al/">Madison</a>
+          <a href="/service-areas/jones-valley-blossomwood/">Jones Valley &amp; Blossomwood</a>
+          <a href="/blog/">Guides</a>
+        </div>
+      </details>
       <details class="foot-privacy" id="privacy">
         <summary>Privacy notice</summary>
         <p>When you submit our quote form, Purple's Pressure Washing receives the information you choose to provide, such as your name, property address, phone number, email address, job details, and photos. We use it only to respond to your request, prepare an estimate, communicate with you, and schedule or provide service. We do not sell your personal information. Quote requests are submitted through Purple's CRM. To ask about your information or request deletion, call or text <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a>.</p>
@@ -295,9 +288,9 @@ def quote_panel(kind: str = "wash") -> str:
     href = WASH_QUOTE if kind == "wash" else LIGHTS_QUOTE
     heading = "Request a free quote" if kind == "wash" else "Request a Christmas lights quote"
     copy = (
-        "Send the property address, the surfaces you want cleaned, and photos if you have them. Ben will follow up with a clear price."
+        "Send your address and a few photos. Ben will text you a price."
         if kind == "wash"
-        else "Send the property address, a front photo, and the areas you want lit. Purple's will follow up with a design and price."
+        else "Send your address and a front photo. We’ll follow up with a price."
     )
     label = "Open the quote form" if kind == "wash" else "Open the lights quote form"
     return f"""    <section class="quote-section">
@@ -336,9 +329,7 @@ def reviews_wash() -> str:
     return f"""    <section class="reviews-section" id="reviews">
       <div class="wrap">
         <div class="reviews-head">
-          <div class="kicker">Real Google reviews</div>
-          <h2>Five-star feedback from local customers.</h2>
-          <p>Verified customer reviews from Purple’s Pressure Washing on Google.</p>
+          <h2>What customers say</h2>
         </div>
         <div class="review-carousel" aria-label="Customer reviews">
           <div class="review-viewport"><div class="review-track" id="review-track">
@@ -367,118 +358,38 @@ def home() -> None:
       <div class="wrap hero-grid">
         <div>
           <div class="eyebrow">Huntsville, Alabama</div>
-          <h1>Driveway &amp; Concrete Pressure Washing in <span>Huntsville, AL</span></h1>
-          <p class="lead">Purple’s Pressure Washing cleans residential driveways, sidewalks, and other concrete around Huntsville. We lift dirt, algae, and the dark organic film that collects on local hard surfaces, then rinse the area so the concrete looks even again.</p>
-          <p class="offer">Small driveways now starting at $175!</p>
+          <h1>Driveway cleaning in <span>Huntsville</span></h1>
+          <p class="lead">Small driveways start at $175.</p>
           <div class="cta">
             <a class="btn primary quote-conversion" href="{WASH_QUOTE}" target="_blank" rel="noopener">Get a free quote</a>
-            <a class="btn light" href="sms:{PHONE_TEL}">Text us</a>
+            <a class="btn light" href="sms:{PHONE_TEL}">Text Ben</a>
           </div>
-          <div class="trust"><span>Residential service</span><span>Clear upfront pricing</span><span>Local &amp; responsive</span></div>
+          <p class="hero-phone">Call or text <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></p>
         </div>
         <figure class="photo-card">
           <div class="photo-wrap">{img_tag("ben-owner.webp", "Ben, owner of Purple’s Pressure Washing, with his equipment", lazy=False, priority=True)}</div>
-          <figcaption><strong>Ben, owner of Purple’s</strong><span>Call or text me directly: <a href="sms:{PHONE_TEL}">{PHONE_DISPLAY}</a></span></figcaption>
+          <figcaption><strong>Ben, owner of Purple’s</strong><span>Call or text: <a href="sms:{PHONE_TEL}">{PHONE_DISPLAY}</a></span></figcaption>
         </figure>
       </div>
     </section>
     <section class="results" id="results">
-      <div class="wrap results-grid">
-        <div>
-          <div class="eyebrow">Before &amp; after</div>
-          <h2>See the difference one wash makes.</h2>
-          <p class="lead">Before and after a concrete walkway cleaning by Purple’s Pressure Washing. Driveway and sidewalk cleaning in Huntsville often starts with the street-facing concrete homeowners see every day.</p>
-          <div class="cta">
-            <a class="btn primary quote-conversion" href="{WASH_QUOTE}" target="_blank" rel="noopener">Request a free quote</a>
-            <a class="btn light" href="/driveway-concrete-cleaning-huntsville/">Driveway cleaning details</a>
-          </div>
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Before and after</h2>
         </div>
-        <div class="photo-card">
+        <div class="photo-card simple-result">
           <div class="photo-wrap">{img_tag("walkway-before-after.webp", "Before and after pressure washing of a concrete walkway")}<div class="photo-label">BEFORE &amp; AFTER</div></div>
         </div>
       </div>
     </section>
-    <section>
-      <div class="wrap">
-        <div class="section-head">
-          <div class="kicker">What we clean</div>
-          <h2>Concrete first, with soft washing when the house needs it.</h2>
-          <p>Most jobs start with the driveway, walk, and curb. House exteriors get a lower-pressure wash when siding or painted surfaces should not take a hard blast.</p>
-        </div>
-        <div class="cards four">
-          <article class="card"><div class="icon">▣</div><h3>Driveways</h3><p>Remove dirt, algae, and dark organic buildup from residential concrete. <a href="/driveway-concrete-cleaning-huntsville/">See driveway cleaning</a></p></article>
-          <article class="card"><div class="icon">▭</div><h3>Sidewalks &amp; patios</h3><p>Clean front walks, curb approaches, paths, and outdoor hard surfaces.</p></article>
-          <article class="card"><div class="icon">⌂</div><h3>House soft washing</h3><p>Low-pressure cleaning for a home’s exterior. <a href="/house-soft-washing-huntsville/">See soft washing</a></p></article>
-          <article class="card"><div class="icon">✦</div><h3>Christmas lights</h3><p>Custom-fit holiday lighting supplied, installed, maintained, and removed. <a href="/christmas-lights/">See lights</a></p></article>
-        </div>
-      </div>
-    </section>
 {reviews_wash()}
-    <section class="gallery-section" id="gallery">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="kicker">Recent work</div>
-          <h2>Real results from local projects.</h2>
-          <p>Before-and-after and in-progress photos from Purple’s Pressure Washing jobs.</p>
+    <section class="lights-tease">
+      <div class="wrap lights-tease-inner">
+        <div>
+          <h2>Christmas lights</h2>
+          <p>Installed, maintained, and taken down. Starting at $750.</p>
         </div>
-        <div class="gallery-grid" id="work-gallery">
-          <figure class="gallery-item">{img_tag("walkway-before-after.webp", "Before and after pressure washing result on a residential concrete walkway")}<figcaption>Concrete walkway · Before &amp; after</figcaption></figure>
-          <figure class="gallery-item">{img_tag("driveway-cleaning.webp", "Surface cleaner removing dark buildup from concrete beside a brick home", extra='style="object-position:center 42%"')}<figcaption>Driveway cleaning · Surface cleaner</figcaption></figure>
-          <figure class="gallery-item extra-work">{img_tag("sidewalk-cleaning-progress.webp", "A concrete sidewalk shown partly cleaned during pressure washing")}<figcaption>Sidewalk cleaning · In progress</figcaption></figure>
-          <figure class="gallery-item extra-work">{img_tag("surface-cleaning-sidewalk.webp", "Purple’s Pressure Washing cleaning a neighborhood sidewalk with a surface cleaner")}<figcaption>Neighborhood sidewalk cleaning</figcaption></figure>
-          <figure class="gallery-item extra-work">{img_tag("clean-residential-driveway.webp", "A freshly cleaned residential concrete driveway")}<figcaption>Residential driveway · After cleaning</figcaption></figure>
-        </div>
-        <div class="gallery-more"><button class="btn light" id="gallery-toggle" type="button" aria-expanded="false" aria-controls="work-gallery">See more</button></div>
-      </div>
-    </section>
-    <section class="areas" id="areas">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="kicker">Service area</div>
-          <h2>Huntsville neighborhoods we serve.</h2>
-          <p>Purple’s is based around Huntsville residential work. If you are in Hampton Cove, Owens Cross Roads, Riverpark, Madison, Jones Valley, or Blossomwood, send the address and we will confirm the job.</p>
-        </div>
-        <ul class="area-list">
-          <li><a href="/service-areas/hampton-cove/">Hampton Cove</a></li>
-          <li><a href="/service-areas/owens-cross-roads/">Owens Cross Roads</a></li>
-          <li><span>Riverpark</span></li>
-          <li><a href="/service-areas/madison-al/">Madison</a></li>
-          <li><a href="/service-areas/jones-valley-blossomwood/">Jones Valley</a></li>
-          <li><a href="/service-areas/jones-valley-blossomwood/">Blossomwood</a></li>
-        </ul>
-        <div class="area-grid">
-          <article class="card"><h3>Red clay and shaded concrete</h3><p>North Alabama clay tracks onto driveways after rain, and shaded walks hold algae longer than open slabs. We plan the wash around the stain, not just the square footage.</p></article>
-          <article class="card"><h3>Clear local quotes</h3><p>Small driveways start at $175. Larger driveways, extra walks, and heavy staining change the price. Photos help us quote without a guessing game.</p></article>
-        </div>
-      </div>
-    </section>
-    <section class="process" id="process">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="kicker">Easy from start to finish</div>
-          <h2>Three simple steps.</h2>
-          <p>No complicated booking system. Tell us about the job, receive a price, then choose a time.</p>
-        </div>
-        <div class="steps">
-          <div class="step"><div class="num">01</div><h3>Request a quote</h3><p>Send the property address, your contact details, and what you need cleaned.</p></div>
-          <div class="step"><div class="num">02</div><h3>Get your price</h3><p>We’ll review the job and contact you with a clear estimate.</p></div>
-          <div class="step"><div class="num">03</div><h3>Pick a time</h3><p>Choose a convenient day, and we’ll take care of the dirty work.</p></div>
-        </div>
-      </div>
-    </section>
-    <section class="faq" id="faq">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="kicker">Common questions</div>
-          <h2>Pressure washing in Huntsville, Alabama.</h2>
-          <p>Clear answers about our service area, cleaning methods, pricing, and quotes.</p>
-        </div>
-        {faq_html(HOME_FAQS)}
-        <div class="local-about">
-          <h3>Local, owner-operated exterior cleaning</h3>
-          <p>Purple’s Pressure Washing provides residential driveway and concrete cleaning plus house soft washing in the Huntsville area, with straightforward quotes and direct communication from Ben, the owner.</p>
-          <p style="margin-top:12px"><a href="/blog/">Read our Huntsville pressure-washing guide</a></p>
-        </div>
+        <a class="btn light" href="/christmas-lights/">See Christmas lights</a>
       </div>
     </section>
 {quote_panel()}"""
@@ -489,9 +400,65 @@ def home() -> None:
             title="Driveway & Concrete Pressure Washing in Huntsville, AL | Purple's",
             description="Owner-operated driveway and concrete pressure washing in Huntsville, AL. Small driveways start at $175. Serving Hampton Cove, Madison, Owens Cross Roads, and nearby neighborhoods.",
             body=body,
-            faqs=HOME_FAQS,
             crumbs=[("Home", f"{SITE}/")],
             current="/",
+        ),
+    )
+
+
+def info_page() -> None:
+    body = f"""    <section class="page-hero">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Service details</nav>
+        <div class="eyebrow">Huntsville, Alabama</div>
+        <h1>Service details</h1>
+        <p class="lead">Driveway cleaning, house washing, neighborhoods, and common questions.</p>
+        <div class="cta">
+          <a class="btn primary quote-conversion" href="{WASH_QUOTE}" target="_blank" rel="noopener">Get a free quote</a>
+          <a class="btn light" href="tel:{PHONE_TEL}">Call {PHONE_DISPLAY}</a>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="wrap">
+        <div class="prose info-copy">
+        <h2>What we clean</h2>
+        <p>Purple’s Pressure Washing cleans residential driveways, sidewalks, and other concrete around Huntsville. House exteriors get a lower-pressure soft wash when siding or painted surfaces should not take a hard blast.</p>
+        <p>Small driveways start at $175. Larger driveways, extra walks, and heavy staining change the price. Send the address and photos for a quote.</p>
+        <h2>Where we work</h2>
+        <p>Huntsville, including Hampton Cove, Owens Cross Roads, Riverpark, Madison, Jones Valley, and Blossomwood. Send the property address and we will confirm the job.</p>
+        <div class="related">
+          <a href="/driveway-concrete-cleaning-huntsville/">Driveway cleaning</a>
+          <a href="/house-soft-washing-huntsville/">House soft washing</a>
+          <a href="/christmas-lights/">Christmas lights</a>
+          <a href="/service-areas/hampton-cove/">Hampton Cove</a>
+          <a href="/service-areas/owens-cross-roads/">Owens Cross Roads</a>
+          <a href="/service-areas/madison-al/">Madison</a>
+          <a href="/service-areas/jones-valley-blossomwood/">Jones Valley &amp; Blossomwood</a>
+          <a href="/blog/">Homeowner guide</a>
+        </div>
+        </div>
+      </div>
+    </section>
+    <section class="faq" id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Common questions</h2>
+        </div>
+        {faq_html(HOME_FAQS)}
+      </div>
+    </section>
+{quote_panel()}"""
+    write(
+        "info/index.html",
+        page(
+            path="/info/",
+            title="Service Details | Purple's Pressure Washing",
+            description="Driveway cleaning, house soft washing, service areas, and common questions for Purple's Pressure Washing in Huntsville, Alabama.",
+            body=body,
+            faqs=HOME_FAQS,
+            crumbs=[("Home", f"{SITE}/"), ("Service details", f"{SITE}/info/")],
+            current="/info/",
         ),
     )
 
@@ -577,7 +544,7 @@ def neighborhood_page(
 ) -> None:
     body = f"""    <section class="page-hero">
       <div class="wrap">
-        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/#areas">Service areas</a> / {e(crumb_name)}</nav>
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / {e(crumb_name)}</nav>
         <div class="eyebrow">Huntsville-area service</div>
         <h1>{h1}</h1>
         <p class="lead">{intro}</p>
@@ -623,10 +590,9 @@ def neighborhood_page(
             faqs=faqs,
             crumbs=[
                 ("Home", f"{SITE}/"),
-                ("Service areas", f"{SITE}/#areas"),
                 (crumb_name, SITE + path),
             ],
-            current="/#areas",
+            current=path,
         ),
     )
 
@@ -786,65 +752,22 @@ def build_service_and_area_pages() -> None:
 
 
 def christmas() -> None:
-    faqs = [
-        ("What is included in the service?", "The service includes the agreed lighting design, supplied lights and installation equipment, professional installation, seasonal maintenance for the installed display, and removal after the holidays."),
-        ("Do I need to buy the lights?", "No. Purple's supplies the agreed lights, custom-cut strands, clips, timers, and related equipment for seasonal use."),
-        ("How much does installation cost?", "Residential installations start at $750. The final quote depends on roofline length, height, access, design complexity, and any trees, columns, shrubs, or walkway lighting included."),
-        ("What colors are available?", "Warm white is a popular choice, and multicolor or coordinated color combinations may be available depending on the design and inventory."),
-        ("What happens if the weather is unsafe?", "Installation or removal may be rescheduled when weather or site conditions make ladder and roof work unsafe."),
-        ("Where do you install?", "Purple's Pressure Washing installs residential Christmas lights in Huntsville, Alabama and the surrounding Huntsville area."),
-    ]
     w, h = IMG["christmas-lights-roofline-huntsville.webp"]
     body = f"""    <section class="lights-hero" style="background-image:url('/assets/christmas-lights-roofline-huntsville.webp')">
       <div class="wrap">
         <div class="eyebrow">Huntsville, Alabama</div>
         <h1>Christmas lights, without the ladder.</h1>
-        <p>Custom-fit residential holiday lighting supplied, installed, maintained through the season, and removed when the holidays are over.</p>
+        <p>We install them, take care of them, and take them down. Starting at $750.</p>
         <div class="cta">
           <a class="btn light" href="{LIGHTS_QUOTE}" target="_blank" rel="noopener">Get a Christmas lights quote</a>
-          <a class="btn ghost" href="sms:{PHONE_TEL}">Text us</a>
-        </div>
-        <div class="trust"><span>Local service</span><span>Custom-fit lights</span><span>Seasonal maintenance</span></div>
-      </div>
-    </section>
-    <section id="services">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="kicker">A complete holiday-light service</div>
-          <h2>We handle the whole season.</h2>
-          <p>A clean design, professional installation, help if a light needs attention, and removal after the holidays.</p>
-        </div>
-        <div class="cards four">
-          <article class="card"><div class="icon">01</div><h3>Design &amp; supply</h3><p>We plan the display and provide commercial-grade lights, custom-cut roofline strands, clips, and timers.</p></article>
-          <article class="card"><div class="icon">02</div><h3>Installation</h3><p>Rooflines, peaks, columns, shrubs, small trees, and walkway lighting installed for a crisp, fitted look.</p></article>
-          <article class="card"><div class="icon">03</div><h3>Maintenance</h3><p>If an installed light or connection needs attention during the season, contact us and we’ll take care of it.</p></article>
-          <article class="card"><div class="icon">04</div><h3>Removal</h3><p>After the season, we return on an agreed date and carefully remove the display and equipment.</p></article>
-        </div>
-      </div>
-    </section>
-    <section class="results">
-      <div class="wrap split">
-        <figure class="photo-card"><div class="photo-wrap">{img_tag("christmas-lights-porch-huntsville.webp", "Warm white Christmas lights installed on a porch and roofline in Huntsville, Alabama")}</div></figure>
-        <div>
-          <div class="kicker">Built for your home</div>
-          <h2>Clean lines. Warm glow. No tangled storage bins.</h2>
-          <p class="lead">Your display is measured and fitted to the house instead of pieced together from retail strings.</p>
-          <ul>
-            <li><strong>Rooflines and peaks.</strong> Even spacing and custom lengths shaped to the architecture.</li>
-            <li><strong>Columns, trees, and shrubs.</strong> Mini-light wraps add depth beyond the roofline.</li>
-            <li><strong>Walkway accents.</strong> Ground lighting can frame the approach and tie the design together.</li>
-            <li><strong>Timers and connections.</strong> A practical setup designed for simple nightly operation.</li>
-          </ul>
-          <p class="offer">Residential installations start at $750. Final pricing depends on the home, design, and scope.</p>
+          <a class="btn ghost" href="sms:{PHONE_TEL}">Text Ben</a>
         </div>
       </div>
     </section>
     <section id="gallery">
       <div class="wrap">
         <div class="section-head">
-          <div class="kicker">Recent work</div>
-          <h2>Real Huntsville-area installations.</h2>
-          <p>Each display is custom-fit to the home’s roofline and landscape.</p>
+          <h2>Recent installs</h2>
         </div>
         <div class="lights-gallery">
           <figure class="shot">{img_tag("christmas-lights-roofline-huntsville.webp", "Custom warm white roofline and walkway Christmas lights on a brick home")}<figcaption>Roofline, columns, trees &amp; walkway</figcaption></figure>
@@ -859,8 +782,7 @@ def christmas() -> None:
     <section class="reviews-section" id="reviews">
       <div class="wrap">
         <div class="reviews-head">
-          <div class="kicker">Google reviews</div>
-          <h2>Five-star feedback from local customers.</h2>
+          <h2>What customers say</h2>
         </div>
         <div class="review-carousel" aria-label="Customer reviews">
           <div class="review-viewport"><div class="review-track" id="review-track">
@@ -874,23 +796,6 @@ def christmas() -> None:
             <button class="review-arrow" id="review-next" type="button" aria-label="Next review">›</button>
           </div>
         </div>
-      </div>
-    </section>
-    <section class="process">
-      <div class="wrap">
-        <div class="section-head"><div class="kicker">Simple from start to finish</div><h2>Three steps to a brighter home.</h2></div>
-        <div class="steps">
-          <div class="step"><div class="num">01</div><h3>Send your address</h3><p>Share the property address, a front photo, and the areas you want illuminated.</p></div>
-          <div class="step"><div class="num">02</div><h3>Approve the design</h3><p>We’ll provide a clear quote based on the layout, materials, and installation scope.</p></div>
-          <div class="step"><div class="num">03</div><h3>Enjoy the display</h3><p>We install it, maintain it during the season, and return to remove it afterward.</p></div>
-        </div>
-      </div>
-    </section>
-    <section class="faq">
-      <div class="wrap">
-        <div class="section-head"><div class="kicker">Common questions</div><h2>Christmas light installation FAQs.</h2></div>
-        {faq_html(faqs)}
-        <p style="margin-top:22px"><a href="/blog/christmas-light-installation-huntsville/">Read the Huntsville Christmas-light installation guide</a></p>
       </div>
     </section>
 {quote_panel("lights")}"""
@@ -910,7 +815,6 @@ def christmas() -> None:
             title="Christmas Light Installation Huntsville AL | Purple's Pressure Washing",
             description="Professional Christmas light installation in Huntsville, Alabama. Custom-fit rooflines, trees, columns, and walkways with installation, maintenance, and removal included.",
             body=body,
-            faqs=faqs,
             crumbs=[("Home", f"{SITE}/"), ("Christmas lights", f"{SITE}/christmas-lights/")],
             extra_graph=extra,
             current="/christmas-lights/",
@@ -1127,12 +1031,12 @@ def blog_lights() -> None:
 
 
 def not_found() -> None:
-    body = """    <section class="page-hero">
+    body = f"""    <section class="page-hero">
       <div class="wrap">
         <div class="eyebrow">Page not found</div>
         <h1>That page is not on this site.</h1>
-        <p class="lead">The link may be outdated. Use the homepage, a service page, or call Purple’s Pressure Washing for help.</p>
-        <div class="cta"><a class="btn primary" href="/">Back to the homepage</a><a class="btn light" href="/driveway-concrete-cleaning-huntsville/">Driveway cleaning</a></div>
+        <p class="lead">Go back home, or call or text {PHONE_DISPLAY}.</p>
+        <div class="cta"><a class="btn primary" href="/">Back to the homepage</a><a class="btn light" href="tel:{PHONE_TEL}">Call {PHONE_DISPLAY}</a></div>
       </div>
     </section>"""
     write(
@@ -1159,6 +1063,7 @@ PAGES = [
     "/service-areas/owens-cross-roads/",
     "/service-areas/madison-al/",
     "/service-areas/jones-valley-blossomwood/",
+    "/info/",
 ]
 
 
@@ -1168,7 +1073,7 @@ def sitemap_and_robots() -> None:
     <loc>{SITE}{path}</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>{"weekly" if path == "/" else "monthly"}</changefreq>
-    <priority>{"1.0" if path == "/" else "0.8"}</priority>
+    <priority>{"1.0" if path == "/" else "0.4" if path == "/info/" else "0.8"}</priority>
   </url>"""
         for path in PAGES
     )
@@ -1197,6 +1102,7 @@ def main() -> None:
     blog()
     blog_lights()
     build_service_and_area_pages()
+    info_page()
     not_found()
     sitemap_and_robots()
 

@@ -14,3 +14,4 @@ http://purplesservices.com/*       https://purplesservices.com/:splat  301
 /service-areas/owens-cross-roads  /service-areas/owens-cross-roads/  301
 /service-areas/madison-al  /service-areas/madison-al/  301
 /service-areas/jones-valley-blossomwood  /service-areas/jones-valley-blossomwood/  301
+/info  /info/  301

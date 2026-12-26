@@ -67,3 +67,6 @@ services:
       - type: redirect
         source: /service-areas/jones-valley-blossomwood
         destination: /service-areas/jones-valley-blossomwood/
+      - type: redirect
+        source: /info
+        destination: /info/
