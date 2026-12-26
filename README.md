@@ -4,6 +4,8 @@ Static marketing site for [Purple's Pressure Washing](https://purplesservices.co
 
 This repository holds the rebuilt site only. It does not deploy itself, and it does not change any existing Render service, Purple's CRM, or Bryant TileBook.
 
+The homepage is the short customer path: price, quote, photos, and reviews. Longer service, neighborhood, and guide pages stay available from the footer under More info.
+
 ## Local preview
 
 ```bash
