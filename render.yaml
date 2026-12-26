@@ -1,0 +1,69 @@
+# Static hosting config for a future Render Static Site.
+# This file does not deploy anything by itself. Do not sync it onto an
+# existing Render service unless you intend to create or update that site.
+services:
+  - type: web
+    name: purplesservices-static
+    runtime: static
+    buildCommand: echo "Static marketing site — no compile step"
+    staticPublishPath: .
+    autoDeployTrigger: "off"
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=()
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /css/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /js/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /favicon.png
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /*
+        name: Cache-Control
+        value: public, max-age=0, must-revalidate
+    routes:
+      - type: redirect
+        source: /index.html
+        destination: /
+      - type: redirect
+        source: /christmas-lights
+        destination: /christmas-lights/
+      - type: redirect
+        source: /blog
+        destination: /blog/
+      - type: redirect
+        source: /blog/christmas-light-installation-huntsville
+        destination: /blog/christmas-light-installation-huntsville/
+      - type: redirect
+        source: /driveway-concrete-cleaning-huntsville
+        destination: /driveway-concrete-cleaning-huntsville/
+      - type: redirect
+        source: /house-soft-washing-huntsville
+        destination: /house-soft-washing-huntsville/
+      - type: redirect
+        source: /service-areas/hampton-cove
+        destination: /service-areas/hampton-cove/
+      - type: redirect
+        source: /service-areas/owens-cross-roads
+        destination: /service-areas/owens-cross-roads/
+      - type: redirect
+        source: /service-areas/madison-al
+        destination: /service-areas/madison-al/
+      - type: redirect
+        source: /service-areas/jones-valley-blossomwood
+        destination: /service-areas/jones-valley-blossomwood/

@@ -1,0 +1,16 @@
+# Host and protocol redirects for static hosts that honor _redirects.
+# Render already upgrades HTTP to HTTPS. Point www at the apex domain.
+https://www.purplesservices.com/*  https://purplesservices.com/:splat  301
+http://www.purplesservices.com/*   https://purplesservices.com/:splat  301
+http://purplesservices.com/*       https://purplesservices.com/:splat  301
+
+/index.html  /  301
+/christmas-lights  /christmas-lights/  301
+/blog  /blog/  301
+/blog/christmas-light-installation-huntsville  /blog/christmas-light-installation-huntsville/  301
+/driveway-concrete-cleaning-huntsville  /driveway-concrete-cleaning-huntsville/  301
+/house-soft-washing-huntsville  /house-soft-washing-huntsville/  301
+/service-areas/hampton-cove  /service-areas/hampton-cove/  301
+/service-areas/owens-cross-roads  /service-areas/owens-cross-roads/  301
+/service-areas/madison-al  /service-areas/madison-al/  301
+/service-areas/jones-valley-blossomwood  /service-areas/jones-valley-blossomwood/  301
