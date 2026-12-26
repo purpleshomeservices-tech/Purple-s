@@ -144,7 +144,13 @@ NAV = [
 ]
 
 
-def header(current: str, quote_href: str, quote_label: str) -> str:
+def brand_mark(lights: bool, *, lazy: bool) -> str:
+    if lights:
+        return img_tag("purples-christmas-lights-logo.webp", "Purple's Christmas Lights", lazy=lazy)
+    return img_tag("purples-logo.webp", BUSINESS, lazy=lazy)
+
+
+def header(current: str, quote_href: str, quote_label: str, lights: bool = False) -> str:
     links = []
     mobile = []
     for href, label in NAV:
@@ -154,11 +160,14 @@ def header(current: str, quote_href: str, quote_label: str) -> str:
     mobile.append(f'<a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a>')
     mobile_quote = "Get a Christmas lights quote" if "lights" in quote_href else "Get a free quote"
     mobile.append(f'<a class="mobile-menu-quote quote-conversion" href="{quote_href}" target="_blank" rel="noopener">{mobile_quote}</a>')
+    brand_href = "/christmas-lights/" if lights else "/"
+    brand_label = "Purple's Christmas Lights home" if lights else f"{BUSINESS} home"
+    brand_class = "brand lights" if lights else "brand"
     return f"""  <a class="skip" href="#main">Skip to content</a>
   <header>
     <div class="wrap">
       <nav>
-        <a class="brand" href="/" aria-label="{e(BUSINESS)} home">{img_tag("purples-logo.webp", BUSINESS, lazy=False)}</a>
+        <a class="{brand_class}" href="{brand_href}" aria-label="{e(brand_label)}">{brand_mark(lights, lazy=False)}</a>
         <div class="navlinks">{"".join(links)}</div>
         <div class="nav-actions">
           <a class="nav-phone" href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a>
@@ -171,15 +180,20 @@ def header(current: str, quote_href: str, quote_label: str) -> str:
   </header>"""
 
 
-def footer() -> str:
+def footer(lights: bool = False) -> str:
+    brand_href = "/christmas-lights/" if lights else "/"
+    brand_label = "Purple's Christmas Lights home" if lights else f"{BUSINESS} home"
+    quote_href = LIGHTS_QUOTE if lights else WASH_QUOTE
+    quote_label = "Get a lights quote" if lights else "Get a free quote"
+    quote_class = "quote-conversion" if not lights else ""
     return f"""  <footer>
     <div class="wrap foot">
       <div class="foot-top">
-        <a href="/" aria-label="{e(BUSINESS)} home">{img_tag("purples-logo.webp", BUSINESS)}</a>
+        <a href="{brand_href}" aria-label="{e(brand_label)}">{brand_mark(lights, lazy=True)}</a>
         <div class="foot-contact">
           <span>Huntsville, Alabama</span>
           <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a>
-          <a class="quote-conversion" href="{WASH_QUOTE}" target="_blank" rel="noopener">Get a free quote</a>
+          <a class="{quote_class}" href="{quote_href}" target="_blank" rel="noopener">{quote_label}</a>
         </div>
       </div>
       <details class="foot-more" id="more">
@@ -219,6 +233,7 @@ def page(
     quote_href: str = WASH_QUOTE,
     quote_label: str = "Free quote",
     robots: str = "index,follow",
+    lights: bool = False,
 ) -> str:
     canonical = SITE + path
     crumbs = crumbs or [("Home", f"{SITE}/")]
@@ -258,11 +273,11 @@ def page(
   <script type="application/ld+json">{json_ld(graph)}</script>
 </head>
 <body>
-{header(current or path, quote_href, quote_label)}
+{header(current or path, quote_href, quote_label, lights=lights)}
   <main id="main">
 {body}
   </main>
-{footer()}
+{footer(lights=lights)}
 </body>
 </html>
 """
@@ -372,24 +387,31 @@ def home() -> None:
         </figure>
       </div>
     </section>
-    <section class="results" id="results">
+    <section class="gallery-section" id="gallery">
       <div class="wrap">
         <div class="section-head">
-          <h2>Before and after</h2>
+          <div class="kicker">Recent work</div>
+          <h2>See the difference a wash makes.</h2>
         </div>
-        <div class="photo-card simple-result">
-          <div class="photo-wrap">{img_tag("walkway-before-after.webp", "Before and after pressure washing of a concrete walkway")}<div class="photo-label">BEFORE &amp; AFTER</div></div>
+        <div class="gallery-grid expanded" id="work-gallery">
+          <figure class="gallery-item">{img_tag("walkway-before-after.webp", "Before and after pressure washing result on a residential concrete walkway")}<figcaption>Concrete walkway · Before &amp; after</figcaption></figure>
+          <figure class="gallery-item">{img_tag("driveway-cleaning.webp", "Surface cleaner removing dark buildup from concrete beside a brick home", extra='style="object-position:center 42%"')}<figcaption>Driveway cleaning</figcaption></figure>
+          <figure class="gallery-item">{img_tag("clean-residential-driveway.webp", "A freshly cleaned residential concrete driveway")}<figcaption>Residential driveway · After cleaning</figcaption></figure>
+          <figure class="gallery-item">{img_tag("sidewalk-cleaning-progress.webp", "A concrete sidewalk shown partly cleaned during pressure washing")}<figcaption>Sidewalk cleaning · In progress</figcaption></figure>
+          <figure class="gallery-item">{img_tag("surface-cleaning-sidewalk.webp", "Purple’s Pressure Washing cleaning a neighborhood sidewalk with a surface cleaner")}<figcaption>Neighborhood sidewalk cleaning</figcaption></figure>
         </div>
       </div>
     </section>
 {reviews_wash()}
     <section class="lights-tease">
-      <div class="wrap lights-tease-inner">
-        <div>
+      <div class="wrap lights-tease-card">
+        <div class="lights-tease-photo">{img_tag("christmas-lights-roofline-huntsville.webp", "Warm white Christmas lights installed on a Huntsville home")}</div>
+        <div class="lights-tease-copy">
+          <div class="kicker">Holiday lighting</div>
           <h2>Christmas lights</h2>
           <p>Installed, maintained, and taken down. Starting at $750.</p>
+          <a class="btn light" href="/christmas-lights/">See Christmas lights</a>
         </div>
-        <a class="btn light" href="/christmas-lights/">See Christmas lights</a>
       </div>
     </section>
 {quote_panel()}"""
@@ -795,6 +817,7 @@ def christmas() -> None:
             <div class="review-dots" id="review-dots" aria-label="Choose a review"></div>
             <button class="review-arrow" id="review-next" type="button" aria-label="Next review">›</button>
           </div>
+          <div class="reviews-link"><a href="{GOOGLE_REVIEWS}" target="_blank" rel="noopener">Read all reviews on Google</a></div>
         </div>
       </div>
     </section>
@@ -820,6 +843,7 @@ def christmas() -> None:
             current="/christmas-lights/",
             quote_href=LIGHTS_QUOTE,
             quote_label="Lights quote",
+            lights=True,
         ),
     )
     # silence unused vars from earlier draft
@@ -1026,6 +1050,7 @@ def blog_lights() -> None:
             current="/blog/",
             quote_href=LIGHTS_QUOTE,
             quote_label="Lights quote",
+            lights=True,
         ),
     )
 
